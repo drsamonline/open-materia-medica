@@ -52,6 +52,24 @@ MUTATIONS = [
      "out.readAs = alt.join(' ');", "out.readAs = undefined;"),
     ("the page does not say it re-read the query", PAGE,
      "var note = res.readAs", "var note = false"),
+    # --- 2026-11-29: a name written in abbreviation ---------------------------
+    ("the abbreviation pass never runs", CORE,
+     "var ab = readAbbreviation(index, ts);", "var ab = null;"),
+    ("a full stop is not stripped from a word", CORE,
+     "ts[i].replace(/\\.+$/, '')", "ts[i].replace(/\\u0000$/, '')"),
+    ("an abbreviation matches anywhere in the name", CORE,
+     "if (nt[j].indexOf(want[j]) !== 0) { break; }",
+     "if (index[i]._n.indexOf(want[j]) === -1) { break; }"),
+    ("a one-letter abbreviation is expanded", CORE,
+     "var ABBREV_MIN = 3;", "var ABBREV_MIN = 1;"),
+    ("an abbreviated answer does not say how it was read", CORE,
+     "out.readAs = ab.how === 'name' && ab.hits.length === 1",
+     "out.readAs = undefined && ab.how === 'name' && ab.hits.length === 1"),
+    ("the full stop is never retried as a word break", CORE,
+     "var plain = rank(index, want);", "var plain = [];"),
+    ("the closest name is not offered first", CORE,
+     "return (a.r.name.length - b.r.name.length) ||",
+     "return (b.r.name.length - a.r.name.length) ||"),
 ]
 
 

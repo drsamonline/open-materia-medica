@@ -239,6 +239,80 @@ const noHy = S.run(DATA, 'zzz-qqq');
 eq('a hyphenated query nothing is close to still finds nothing', noHy.total, 0);
 eq('and carries no suggestion', noHy.suggest.length, 0);
 
+/* --- 5e. a name written in abbreviation (2026-11-29) --------------------- */
+/* A full stop after a word is punctuation, not a letter: "lyc." is Lycopodium and
+   "amm. carb." is Ammonium carbonicum. Measured before this change: "lyc.",
+   "amm. carb.", "calc. carb.", "bell.", "bry.", "sulph." and "puls." each answered
+   NOTHING, "amm. carb." offered Carbo animalis (wrong), and "kali carb." answered
+   eleven PARTIAL hits — every remedy containing "kali", which is not what was typed. */
+function names(res) { return res.hits.map(function (x) { return x.r.name; }); }
+
+const lyc = S.run(DATA, 'lyc.');
+eq('"lyc." answers one remedy', lyc.total, 1);
+eq('"lyc." answers Lycopodium clavatum', names(lyc)[0], 'Lycopodium clavatum');
+eq('"lyc." says what it read', lyc.readAs, 'Lycopodium clavatum');
+eq('an abbreviated answer is a strict answer, not a partial one', lyc.strict, true);
+eq('an abbreviated answer carries no suggestion', lyc.suggest.length, 0);
+
+const ammCarb = S.run(DATA, 'amm. carb.');
+eq('"amm. carb." answers Ammonium carbonicum', names(ammCarb).join(), 'Ammonium carbonicum');
+eq('"amm. carb." no longer offers Carbo animalis', ammCarb.suggest.length, 0);
+eq('"calc. carb." answers Calcarea carbonica', names(S.run(DATA, 'calc. carb.')).join(), 'Calcarea carbonica');
+eq('"mag phos." answers Magnesia phosphorica', names(S.run(DATA, 'mag phos.')).join(), 'Magnesia phosphorica');
+eq('"bry." answers Bryonia alba', names(S.run(DATA, 'bry.')).join(), 'Bryonia alba');
+eq('"puls." answers Pulsatilla nigricans', names(S.run(DATA, 'puls.')).join(), 'Pulsatilla nigricans');
+
+/* Each word must be the START of the name's word in the same place. A prefix found
+   ANYWHERE in the name would answer every carbonate at once for "carb." */
+eq('"carb." answers the two Carbo remedies and nothing else',
+   names(S.run(DATA, 'carb.')).join(), 'Carbo animalis,Carbo vegetabilis');
+eq('"carb." says it read a name prefix, not a name',
+   S.run(DATA, 'carb.').readAs, 'names starting carb');
+
+/* Several names can start the same way; the shorter one is the closer reading. */
+const sulph = S.run(DATA, 'sulph.');
+eq('"sulph." offers Sulphur first, not Sulphur iodatum', names(sulph)[0], 'Sulphur');
+eq('"sulph." still shows both names that start that way', sulph.total, 2);
+eq('"calc." answers the three Calcarea remedies',
+   names(S.run(DATA, 'calc.')).slice().sort().join(),
+   'Calcarea carbonica,Calcarea fluorica,Calcarea phosphorica');
+eq('"calc." says it read a name prefix', S.run(DATA, 'calc.').readAs, 'names starting calc');
+
+/* The corpus spells Kali as "K", so "kali carb." cannot be read by name prefix; the
+   words are searched without their full stops instead, and that is said out loud. */
+const kali = S.run(DATA, 'kali carb.');
+ok('"kali carb." reaches K carbonicum',
+   names(kali).indexOf('K carbonicum') !== -1);
+eq('"kali carb." is answered strictly, not as a pile of partial "kali" hits', kali.strict, true);
+eq('"kali carb." says it read the words without their full stops', kali.readAs, 'kali carb');
+
+/* A one- or two-letter abbreviation would match half the corpus, so it is refused. */
+const tiny = [
+  { slug: 'a', name: 'Arnica montana', tagline: '', essence: '', text: '' },
+  { slug: 'b', name: 'Belladonna', tagline: '', essence: '', text: '' }
+];
+const oneLetter = S.run(tiny, 'a.');
+eq('a one-letter abbreviation is refused, not answered', oneLetter.total, 0);
+eq('and it is not reported as a re-read', oneLetter.readAs, undefined);
+
+/* The literal reading still wins, and the hyphen retry still runs before this pass. */
+eq('a hyphen that is part of a real name is not read as an abbreviation',
+   S.run(DATA, 'x-ray').readAs, undefined);
+eq('the hyphen retry still runs before the abbreviation pass',
+   S.run(DATA, 'nat-mur').readAs, 'nat mur');
+
+/* A full stop on an ordinary sentence is punctuation too: the words are searched
+   without it, and the answer says so. */
+const sent = [{ slug: 'a', name: 'Burn', tagline: '', essence: '', text: 'burning skin' }];
+const sentRes = S.run(sent, 'burning skin.');
+eq('a sentence typed with a full stop finds its words', sentRes.total, 1);
+eq('and says it read the query without the full stop', sentRes.readAs, 'burning skin');
+
+/* It never invents: a dotted query nothing is close to still finds nothing. */
+const noAb = S.run(DATA, 'zzz. qqq.');
+eq('a dotted query nothing is close to still finds nothing', noAb.total, 0);
+eq('and carries no suggestion', noAb.suggest.length, 0);
+
 /* --- 5c. the reach of that correction: two edits, and beside a partial --- */
 /* The one-edit suggestion above only ran when the query found NOTHING, and it only
    looked one edit away. Both were too narrow: "nux vomicer" is two edits from Nux

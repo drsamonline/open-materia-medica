@@ -275,6 +275,67 @@
     return joined === ts.join(' ') ? null : terms(joined);
   }
 
+  /* A NAME WRITTEN IN ABBREVIATION, 2026-11-29.
+
+     A full stop after a word is punctuation, not a letter. "lyc." is Lycopodium and
+     "amm. carb." is Ammonium carbonicum, but the literal token "lyc." is a word the
+     corpus never uses: the strict pass found nothing, the hyphen retry found
+     nothing, and the reader was told no remedy matches — or, worse, offered Carbo
+     animalis, because "carb." is one edit from "carbo".
+
+     Measured on the 344-remedy index before this change: "lyc." 0 hits,
+     "amm. carb." 0, "calc. carb." 0, "bell." 0, "bry." 0, "sulph." 0, "puls." 0 —
+     and "kali carb." answered ELEVEN partial hits, every remedy containing "kali",
+     which is not what was typed.
+
+     The rule, and it is the one a materia medica uses: drop the full stop, then each
+     word must be the START of the name's word in the same position — "amm. carb."
+     is Ammonium carbonicum, "lyc." is Lycopodium clavatum. Matching a prefix
+     ANYWHERE in the name would be the sloppy version and is refused: "carb." would
+     then answer Carbo animalis, Carbo vegetabilis, Calcarea carbonica and every
+     other carbonate at once.
+
+     If no name reads that way, the same words without their full stops are searched
+     the ordinary way, so a sentence typed with a full stop ("burning skin.") is
+     still the query "burning skin". The literal reading is tried FIRST and always
+     wins — the pass runs only when the literal and hyphen readings both found
+     nothing — and the answer carries `readAs` so the page says what it did. */
+  var ABBREV_MIN = 3;
+
+  function readAbbreviation(index, ts) {
+    var dotted = false, want = [], i, j, nt, hits = [];
+    for (i = 0; i < ts.length; i++) {
+      var w = ts[i].replace(/\.+$/, '');
+      if (w !== ts[i]) { dotted = true; }
+      want.push(w);
+    }
+    if (!dotted) { return null; }
+    /* "a." would abbreviate half the corpus: too short to resolve honestly. */
+    for (i = 0; i < want.length; i++) {
+      if (want[i].length < ABBREV_MIN) { return null; }
+    }
+    for (i = 0; i < index.length; i++) {
+      prepare(index[i]);
+      nt = index[i]._n.split(/\s+/);
+      if (nt.length < want.length) { continue; }
+      for (j = 0; j < want.length; j++) {
+        if (nt[j].indexOf(want[j]) !== 0) { break; }
+      }
+      if (j === want.length) { hits.push({ r: index[i], s: 0, m: want.length }); }
+    }
+    /* Several names can start the same way ("sulph." is Sulphur and Sulphur
+       iodatum). The shorter name is the closer reading of the abbreviation, so it
+       is offered first — "sulph." answers Sulphur, not Sulphur iodatum. */
+    hits.sort(function (a, b) {
+      return (a.r.name.length - b.r.name.length) ||
+             (a.r.name < b.r.name ? -1 : a.r.name > b.r.name ? 1 : 0);
+    });
+    if (hits.length) { return { want: want, hits: hits, how: 'name' }; }
+    var plain = rank(index, want);
+    if (plain.length) { return { want: want, hits: plain, how: 'words' }; }
+    return null;
+  }
+
   /* The whole search, with the relaxation rule and its receipt.
        { terms, strict, absent, suggest, hits, total, readAs? }
      strict:  every term matched. absent: terms no remedy contains anywhere.
@@ -302,6 +363,21 @@
         out.total = altHits.length;
         return out;
       }
+    }
+
+    /* The literal reading found nothing. A full stop after a word is punctuation:
+       try the name it abbreviates, then the same words without their stops. */
+    var ab = readAbbreviation(index, ts);
+    if (ab) {
+      out.terms = ab.want;
+      out.readAs = ab.how === 'name' && ab.hits.length === 1
+        ? ab.hits[0].r.name
+        : ab.how === 'name'
+          ? 'names starting ' + ab.want.join(' ')
+          : ab.want.join(' ');
+      out.hits = ab.hits;
+      out.total = ab.hits.length;
+      return out;
     }
 
     var c = counts(index, ts);
