@@ -27,22 +27,22 @@
       "at": "2026-11-10T15:12:51Z"
     },
     "assets/search-core.js": {
-      "sha": "8481d51921447f2bdb2b8e2ad839ec7f41b12caf",
-      "producer": "forge-cycle@2026-11-27",
+      "sha": "d19c54062211a6e77e4f907554d6cefb6380572b",
+      "producer": "forge-cycle@2026-11-29",
       "class": "agent",
-      "at": "2026-11-27T00:32:56Z"
+      "at": "2026-11-29T06:35:14Z"
     },
     "docs/play/assets/search-core.js": {
-      "sha": "8481d51921447f2bdb2b8e2ad839ec7f41b12caf",
-      "producer": "forge-cycle@2026-11-27",
+      "sha": "d19c54062211a6e77e4f907554d6cefb6380572b",
+      "producer": "forge-cycle@2026-11-29",
       "class": "agent",
-      "at": "2026-11-27T00:32:56Z"
+      "at": "2026-11-29T06:35:14Z"
     },
     "tools/test-search.js": {
-      "sha": "2a2323c07976f9c8718d1535dd289e86ad3818b2",
-      "producer": "forge-cycle@2026-11-27",
+      "sha": "df7d21f38fc765cd843d8432675f0b7fc9993683",
+      "producer": "forge-cycle@2026-11-29",
       "class": "agent",
-      "at": "2026-11-27T00:32:56Z"
+      "at": "2026-11-29T06:35:14Z"
     },
     "docs/play/search.html": {
       "sha": "e6261877f9490d80cea2a7c7070c22347e2bd2b3",
@@ -87,10 +87,10 @@
       "at": "2026-11-22T00:33:23Z"
     },
     "VERSION": {
-      "sha": "26aaba0e86632e4d537006e45b0ec918d780b3b4",
-      "producer": "forge-cycle@8d147db",
+      "sha": "589268e6fedb18e0dcdb97be4f19d569c5878d2b",
+      "producer": "forge-cycle@2026-11-29",
       "class": "agent",
-      "at": "2026-11-24T06:39:38Z"
+      "at": "2026-11-29T06:35:14Z"
     },
     "assets/style.css": {
       "sha": "8f453ddb5c6677cfaf84f7314bb816697cdc4628",
@@ -105,10 +105,10 @@
       "at": "2026-11-24T06:39:38Z"
     },
     "tools/mutate_search.py": {
-      "sha": "c661e7820840c9440650846b7c7f678c1b2ae268",
-      "producer": "forge-cycle@2026-11-27",
+      "sha": "20fe8a242643f70b3c08e2757d2b27b5da93d74a",
+      "producer": "forge-cycle@2026-11-29",
       "class": "agent",
-      "at": "2026-11-27T00:32:56Z"
+      "at": "2026-11-29T06:35:14Z"
     },
     "changes/2026-11-24-spelling-reach.md": {
       "sha": "88e70bc7d711c5c3430a197bd1dd85e239525065",
@@ -121,7 +121,13 @@
       "producer": "forge-cycle@2026-11-27",
       "class": "agent",
       "at": "2026-11-27T00:32:58Z"
+    },
+    "changes/2026-11-29-dotted-abbreviation.md": {
+      "sha": "6ccbf1bc31019865db3ab9df87c5d5999a11d463",
+      "producer": "forge-cycle@2026-11-29",
+      "class": "agent",
+      "at": "2026-11-29T06:35:14Z"
     }
   },
-  "updated": "2026-11-27T00:32:58Z"
+  "updated": "2026-11-29T06:35:14Z"
 }
