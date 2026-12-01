@@ -287,6 +287,12 @@ html.js .reveal.in{opacity:1;transform:none}
     --ink:#efe8da; --ink-soft:#c4bba7;
     --forest:#6fbf8f; --forest-deep:#8fd6a9; --forest-soft:#57a97a;
     --gold:#d8b45e;
+    /* These were missing: they kept their light values, so cards stayed white
+       while their text switched to light — the cards became unreadable. */
+    --card:#1d1a14;
+    --rule:#3a342a; --rule-soft:#2e2921;
+    --gold-soft:#3a2f14;
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 10px 30px -18px rgba(0,0,0,.85);
   }
 
   /* ICON ONLY, inside the header. A text chip needs ~70px and these rows are full. */
@@ -297,7 +303,18 @@ html.js .reveal.in{opacity:1;transform:none}
   }
   .theme-btn:hover{opacity:1}
   .theme-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
-  .theme-btn-top{float:right;margin:2px 0 0 10px}</style>
+  .theme-btn-top{float:right;margin:2px 0 0 10px}
+  /* ---------- the book band ---------- */
+  .bookband{padding:42px 0;background:var(--card);border-top:1px solid var(--rule-soft);
+    border-bottom:1px solid var(--rule-soft)}
+  .bookband-in{display:flex;gap:26px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .bookband .eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--forest);font-weight:700;margin:0 0 .5em}
+  .bookband h2{margin:0 0 .3em;font-size:clamp(1.3rem,2.4vw,1.7rem)}
+  .bookband p{margin:0;color:var(--ink-soft);max-width:54ch;line-height:1.55}
+  .bookband-btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .bookband .price{font-weight:700}
+</style>
 <script>
 /* THEME BEFORE FIRST PAINT: a page that paints one theme and flips to the other is a
    flash, and a stored choice applied after load is a bug the reader can see. */
@@ -417,6 +434,26 @@ html.js .reveal.in{opacity:1;transform:none}
 </section>
 
 <!-- ============ FEATURES ============ -->
+
+<!-- ============ THE BOOK ============ -->
+<section id="book" class="bookband">
+  <div class="wrap">
+    <div class="bookband-in">
+      <div>
+        <p class="eyebrow">In print and on Kindle</p>
+        <h2>Open Materia Medica — the book</h2>
+        <p>758 pages, 344 remedy portraits, set in the same plain language as this site.
+           Every copy bought keeps the free web edition and the offline app free.</p>
+      </div>
+      <div class="bookband-btns">
+        <a class="btn btn-primary" href="https://www.amazon.com/Open-Materia-Medica-classical-language-ebook/dp/B0HQP2K44S/" rel="noopener noreferrer">Buy on Amazon</a>
+        <a class="btn btn-ghost" href="https://www.amazon.com/dp/B0HRJTCD79" rel="noopener noreferrer">Paperback edition</a>
+        <span class="small" style="color:var(--ink-soft)">Kindle <span class="price">$3.18</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="alt" id="features">
   <div class="wrap">
     <div class="section-head reveal">

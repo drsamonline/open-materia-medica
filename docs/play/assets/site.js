@@ -149,3 +149,80 @@
     });
   }
 })();
+
+/* ==========================================================================
+   Book banner — a slim bar pinned to the bottom of every page in the reader.
+   Injected from this one file, so all 366 pages get it without being touched.
+   Colours come from the page's own CSS variables, so it follows light/dark.
+   ========================================================================== */
+(function () {
+  'use strict';
+  if (window.__ommBookbar) return;
+  window.__ommBookbar = true;
+
+  /* ---- edit these two lines to change what the bar says ---- */
+  var KINDLE   = 'https://www.amazon.com/Open-Materia-Medica-classical-language-ebook/dp/B0HQP2K44S/';
+  var PAPERBACK= 'https://www.amazon.com/dp/B0HRJTCD79';
+  var KINDLE_PRICE = '$3.18';
+  var SUPPORT  = 'https://drsamonline.github.io/open-materia-medica/#support';
+
+  var KEY = 'omm-bookbar-dismissed';
+  try { if (localStorage.getItem(KEY) === '1') return; } catch (e) {}
+
+  function go() {
+    if (document.getElementById('omm-bookbar')) return;
+
+    var css = document.createElement('style');
+    css.textContent = [
+      '#omm-bookbar{position:fixed;left:0;right:0;bottom:0;z-index:9990;',
+      'display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;',
+      'padding:10px 14px;background:var(--card);color:var(--ink);',
+      'border-top:1px solid var(--line-2);font-size:.85rem;line-height:1.3;',
+      'box-shadow:0 -8px 24px -16px rgba(0,0,0,.45)}',
+      '#omm-bookbar .bk-t{flex:1 1 190px;min-width:0}',
+      '#omm-bookbar .bk-t b{display:block;font-size:.9rem}',
+      '#omm-bookbar .bk-t span{color:var(--ink-soft);font-size:.76rem}',
+      '#omm-bookbar a.bk-buy{display:inline-flex;align-items:center;padding:9px 16px;',
+      'border-radius:999px;background:#0f7a66;color:#fff;font-weight:600;',
+      'text-decoration:none;white-space:nowrap;font-size:.82rem}',
+      '#omm-bookbar a.bk-buy:hover{background:#12876f}',
+      '#omm-bookbar a.bk-alt{padding:9px 13px;border-radius:999px;',
+      'border:1px solid var(--line-2);color:var(--ink);text-decoration:none;',
+      'white-space:nowrap;font-size:.82rem}',
+      '#omm-bookbar a.bk-alt:hover{background:var(--paper-2)}',
+      '#omm-bookbar .bk-x{background:none;border:0;color:var(--ink-soft);',
+      'font-size:1.15rem;line-height:1;cursor:pointer;padding:4px 7px;border-radius:8px}',
+      '#omm-bookbar .bk-x:hover{color:var(--ink);background:var(--paper-2)}',
+      '@media(max-width:620px){#omm-bookbar{padding:9px 11px;gap:8px}',
+      '#omm-bookbar .bk-t{flex-basis:100%}}'
+    ].join('');
+    document.head.appendChild(css);
+
+    var bar = document.createElement('div');
+    bar.id = 'omm-bookbar';
+    bar.setAttribute('role', 'complementary');
+    bar.setAttribute('aria-label', 'Buy the book');
+    bar.innerHTML =
+      '<div class="bk-t"><b>Open Materia Medica is now a book</b>' +
+      '<span>758 pages in print, and on Kindle from ' + KINDLE_PRICE + '. The web edition stays free.</span></div>' +
+      '<a class="bk-buy" href="' + PAPERBACK + '" rel="noopener noreferrer">Buy on Amazon</a>' +
+      '<a class="bk-alt" href="' + KINDLE + '" rel="noopener noreferrer">Kindle</a>' +
+      '<a class="bk-alt" href="' + SUPPORT + '" rel="noopener noreferrer">Support</a>' +
+      '<button class="bk-x" type="button" aria-label="Dismiss">&times;</button>';
+
+    document.body.appendChild(bar);
+
+    function pad() { document.body.style.paddingBottom = bar.offsetHeight + 'px'; }
+    pad();
+    window.addEventListener('resize', pad);
+
+    bar.querySelector('.bk-x').addEventListener('click', function () {
+      bar.remove();
+      document.body.style.paddingBottom = '';
+      try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go);
+  else go();
+})();
