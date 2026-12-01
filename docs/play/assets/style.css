@@ -764,3 +764,44 @@ main#main p a:not(.btn):not(.lvl):hover{text-decoration-color:currentColor}
 
 /* the gold tick under every h2 doubled up with the new hairline rule */
 h2::after{content:none}
+
+/* ==========================================================================
+   Fill the screen.
+   The container was 1052px but the prose inside it was capped at 68ch — about
+   560px — so on a laptop the text sat as a narrow strip with empty paper either
+   side of it. The column now uses the width it is given, the type steps up with
+   the viewport, and the whole thing widens at 1440px.
+   ========================================================================== */
+@media (min-width:1100px){
+  :root{--maxw:1180px}
+  html{font-size:17px}                      /* type grows with the screen */
+
+  .wrap:has(.omm-toc){
+    grid-template-columns:minmax(0,1fr) 240px;
+    column-gap:56px;
+  }
+  /* the prose fills its column instead of floating inside it */
+  main#main > p, main#main > ul, main#main > ol,
+  main#main > blockquote, main#main > .essence p,
+  main#main > .card p{max-width:82ch}
+}
+
+@media (min-width:1440px){
+  :root{--maxw:1340px}
+  html{font-size:17.5px}
+  .wrap:has(.omm-toc){
+    grid-template-columns:minmax(0,1fr) 260px;
+    column-gap:64px;
+  }
+  .omm-toc{top:84px}
+}
+
+/* At these widths the column is the measure — an 82ch cap inside a 1000px
+   column just recreated the narrow strip this pass set out to remove. */
+@media (min-width:1100px){
+  main#main > p, main#main > ul, main#main > ol,
+  main#main > blockquote, main#main > .essence p,
+  main#main > .card p{max-width:none}
+  /* keep long-form paragraphs from running the full 1000px where it hurts most */
+  main#main > p{max-width:74ch}
+}

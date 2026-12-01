@@ -335,6 +335,10 @@ html.js .reveal.in{opacity:1;transform:none}
   .bookband p{margin:0;color:var(--ink-soft);max-width:54ch;line-height:1.55}
   .bookband-btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
   .bookband .price{font-weight:700}
+
+  /* the landing page used 1120px, leaving 160px of bare paper either side */
+  @media (min-width:1280px){ :root{--maxw:1280px} }
+  @media (min-width:1600px){ :root{--maxw:1440px} }
 </style>
 <script>
 /* THEME BEFORE FIRST PAINT: a page that paints one theme and flips to the other is a
