@@ -230,12 +230,15 @@ section{padding:66px 0}
 .demo-list b{color:var(--forest-deep);font-weight:600}
 
 /* ---------- get started ---------- */
-.get{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.get{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));gap:22px}
 @media (max-width:900px){.get{grid-template-columns:1fr}}
 .getcard{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--rule-soft);border-radius:3px;padding:26px 24px}
 .getcard .ic{width:34px;height:34px;color:var(--gold);margin-bottom:12px}
 .getcard h3{font-size:1.1rem;margin-bottom:.35em}
 .getcard p{margin:0 0 16px;color:var(--ink-soft);font-size:.94rem;flex:1}
+  .getcard .getbtns{display:flex;flex-direction:column;gap:8px}
+  .getcard .getbtns .btn{text-align:center}
+  .getcard p.getprice{flex:0 0 auto;margin:10px 0 0;font-size:.82rem}
 .getcard code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;background:var(--paper-3);border:1px solid var(--rule-soft);border-radius:3px;padding:2px 7px;color:var(--forest-deep);display:inline-block;margin-bottom:14px}
 
 /* ---------- faq ---------- */
@@ -610,7 +613,7 @@ html.js .reveal.in{opacity:1;transform:none}
   <div class="wrap">
     <div class="section-head reveal">
       <h2>Get started</h2>
-      <p>Read it online, carry it offline on Android, or serve it yourself — the library is a plain folder of static files.</p>
+      <p>Read it online, carry it offline on Android, or serve it yourself — the library is a plain folder of static files. And if you would rather hold it, it is a printed book too.</p>
     </div>
 
     <div class="get">
@@ -634,6 +637,17 @@ html.js .reveal.in{opacity:1;transform:none}
         <p>No build step, no server required. Serve the folder with anything, or just open the file — the search index loads as a script.</p>
         <code>python3 -m http.server 8080</code><br>
         <a class="btn btn-ghost" href="https://github.com/drsamonline/open-materia-medica">View on GitHub</a>
+      </div>
+      <div class="getcard reveal">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.5 5.1 8.4 4.4 5.5 4.4v13.3c2.9 0 5 .7 6.5 2.1 1.5-1.4 3.6-2.1 6.5-2.1V4.4c-2.9 0-5 .7-6.5 2.2Z"/><path d="M12 6.6v13.2"/></svg>
+        <h3>The book</h3>
+        <p>All 344 portraits as a printed reference — 758 pages, and on Kindle for any device.
+           Every copy bought keeps the free editions free.</p>
+        <div class="getbtns">
+          <a class="btn btn-primary" href="https://www.amazon.com/dp/B0HRJTCD79" rel="noopener noreferrer">Buy the printed book</a>
+          <a class="btn btn-ghost" href="https://www.amazon.com/Open-Materia-Medica-classical-language-ebook/dp/B0HQP2K44S/" rel="noopener noreferrer">Kindle edition</a>
+        </div>
+        <p class="getprice">Kindle <span class="price" data-price="kindle">$3.18</span></p>
       </div>
     </div>
   </div>
