@@ -13,6 +13,9 @@
   var framed = false;
   try { framed = window.self !== window.top; } catch (e) { framed = true; }
 
+  /* inside the compare page's iframes, the chrome would be drawn twice */
+  if (framed) document.documentElement.classList.add('is-framed');
+
   try{console.info("Open Materia Medica · © 2026 Dr. Sohil Momin, BHMS · all rights reserved · OMM-"+("4862E16746"));}catch(e){}
 
   /* keep the browser UI colour in step with the live theme + mood */
@@ -247,4 +250,76 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go);
   else go();
+})();
+
+/* ==========================================================================
+   Contents rail for wide screens.
+   Built from the page's own <h2>s, so all 344 remedy pages get it without a
+   single edit to their markup. Hidden below 1100px, where the CSS turns it off.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  function build() {
+    var main = document.querySelector('main#main');
+    var wrap = document.querySelector('.wrap');
+    if (!main || !wrap || wrap.querySelector('.omm-toc')) return;
+
+    var heads = [].slice.call(main.querySelectorAll('h2'));
+    if (heads.length < 3) return;                 // not worth a rail
+
+    var nav = document.createElement('nav');
+    nav.className = 'omm-toc';
+    nav.setAttribute('aria-label', 'On this page');
+
+    var items = [];
+    heads.forEach(function (h, i) {
+      if (!h.id) h.id = 'sec-' + (i + 1);
+      // drop the little level chips that sit inside the heading
+      var clone = h.cloneNode(true);
+      [].slice.call(clone.querySelectorAll('.lvl, .small')).forEach(function (n) { n.remove(); });
+      var text = clone.textContent.replace(/\s+/g, ' ').trim();
+      if (!text) return;
+      var a = document.createElement('a');
+      a.href = '#' + h.id;
+      a.textContent = text;
+      var li = document.createElement('li');
+      li.appendChild(a);
+      items.push({ link: a, head: h });
+      nav.appendChild(li);
+    });
+    if (items.length < 3) return;
+
+    var title = document.createElement('div');
+    title.className = 'omm-toc-h';
+    title.textContent = 'On this page';
+    nav.insertBefore(title, nav.firstChild);
+
+    var top = document.createElement('a');
+    top.className = 'omm-toc-top';
+    top.href = '#top';
+    top.textContent = 'Back to top ↑';
+    nav.appendChild(top);
+
+    wrap.appendChild(nav);
+
+    // highlight whichever section is currently in view
+    if ('IntersectionObserver' in window) {
+      var current = null;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var hit = items.filter(function (it) { return it.head === e.target; })[0];
+          if (!hit) return;
+          if (current) current.classList.remove('is-current');
+          hit.link.classList.add('is-current');
+          current = hit.link;
+        });
+      }, { rootMargin: '-90px 0px -70% 0px', threshold: 0 });
+      items.forEach(function (it) { io.observe(it.head); });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
+  else build();
 })();
