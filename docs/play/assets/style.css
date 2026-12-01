@@ -677,3 +677,90 @@ h2.flat::after{content:none}
 .is-framed .omm-toc,
 .is-framed .remedy-nav{display:none!important}
 .is-framed .wrap{padding-top:8px}
+
+/* ==========================================================================
+   Editorial pass.
+   The reader was wearing an app's clothes: rounded tiles, drop shadows,
+   lift-on-hover, gradient panels and pill badges. A reference book wants
+   hairline rules, flat surfaces and quiet labels — structure you read past,
+   not decoration you notice.
+   ========================================================================== */
+
+:root{
+  --radius:3px;
+  --radius-s:3px;
+  --shadow-s:none;
+  --shadow:none;
+  --shadow-l:none;
+}
+
+/* ---- panels: printed blocks, not floating tiles ---- */
+.card{
+  box-shadow:none!important;
+  border:1px solid var(--line-2);
+  border-radius:3px;
+  padding:20px 24px;
+  transition:none;
+}
+.card:hover{
+  transform:none!important;box-shadow:none!important;
+  border-color:var(--line-2)!important;
+}
+
+/* the essence block: a tinted panel with a spine, not a gradient */
+.essence{
+  background:var(--accent-ll);
+  border:0;
+  border-left:3px solid var(--accent);
+  border-radius:0;
+  box-shadow:none;
+  padding:18px 24px;
+}
+.essence h2{border-bottom:0;padding-bottom:0;margin:0 0 .45em}
+
+/* ---- headings: quieter rules, more air above ---- */
+h2{
+  border-bottom:1px solid var(--line);
+  padding-bottom:.3em;
+  margin:2.6em 0 .7em;
+}
+h2:first-child{margin-top:0}
+h3{margin:1.9em 0 .4em}
+
+/* ---- the level labels: a coloured spine, not a pill ---- */
+.lvl{
+  border:0;
+  border-left:2px solid currentColor;
+  border-radius:0;
+  background:none!important;
+  padding:1px 0 1px 9px;
+  margin-left:12px;
+  font-size:.66rem;
+  letter-spacing:.14em;
+  vertical-align:middle;
+}
+.lvl-c,.lvl-p,.lvl-e{background:none!important}
+
+/* ---- the hero: a printed cover panel, not a rounded app card ---- */
+.hero{border-radius:4px;padding:40px 38px 36px}
+
+/* ---- the header: a hairline, not a shadow ---- */
+header.site{box-shadow:0 1px 0 var(--line)}
+
+/* ---- tables: ruled like a printed reference ---- */
+thead th{
+  border-bottom:1.5px solid var(--line-2);
+  letter-spacing:.06em;
+}
+
+/* ---- links in prose: a real underline, not a colour change alone ---- */
+main#main p a:not(.btn):not(.lvl){
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:2px;
+  text-decoration-color:color-mix(in srgb, currentColor 40%, transparent);
+}
+main#main p a:not(.btn):not(.lvl):hover{text-decoration-color:currentColor}
+
+/* the gold tick under every h2 doubled up with the new hairline rule */
+h2::after{content:none}
