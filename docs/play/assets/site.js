@@ -160,11 +160,26 @@
   if (window.__ommBookbar) return;
   window.__ommBookbar = true;
 
-  /* ---- edit these two lines to change what the bar says ---- */
-  var KINDLE   = 'https://www.amazon.com/Open-Materia-Medica-classical-language-ebook/dp/B0HQP2K44S/';
-  var PAPERBACK= 'https://www.amazon.com/dp/B0HRJTCD79';
-  var KINDLE_PRICE = '$3.18';
-  var SUPPORT  = 'https://drsamonline.github.io/open-materia-medica/#support';
+  /* ---- edit these to change what the bar says ----
+     Prices show in whichever currencies are filled in. Leave one blank and it
+     is simply not shown — no placeholder, no guess. Kindle USD is the published
+     US price; the rupee figure is set per-store by Amazon.in, so paste it here
+     once you have it. Paperback is currently US-only (amazon.in returns 404). */
+  var KINDLE    = 'https://www.amazon.com/Open-Materia-Medica-classical-language-ebook/dp/B0HQP2K44S/';
+  var PAPERBACK = 'https://www.amazon.com/dp/B0HRJTCD79';
+  var KINDLE_USD    = '3.18';
+  var KINDLE_INR    = '';        // e.g. '299'  ->  shows as  $3.18 · ₹299
+  var PAPERBACK_USD = '';
+  var PAPERBACK_INR = '';
+  var SUPPORT   = 'https://drsamonline.github.io/open-materia-medica/#support';
+
+  /* "$3.18", "₹299" or "$3.18 · ₹299" — empty string when neither is known */
+  function money(usd, inr) {
+    var parts = [];
+    if (usd) parts.push('$' + usd);
+    if (inr) parts.push('₹' + inr);
+    return parts.join(' · ');
+  }
 
   var KEY = 'omm-bookbar-dismissed';
   try { if (localStorage.getItem(KEY) === '1') return; } catch (e) {}
@@ -204,7 +219,14 @@
     bar.setAttribute('aria-label', 'Buy the book');
     bar.innerHTML =
       '<div class="bk-t"><b>Open Materia Medica is now a book</b>' +
-      '<span>758 pages in print, and on Kindle from ' + KINDLE_PRICE + '. The web edition stays free.</span></div>' +
+      '<span>' + (function () {
+        var k = money(KINDLE_USD, KINDLE_INR), p = money(PAPERBACK_USD, PAPERBACK_INR);
+        var bits = [];
+        if (k) bits.push('Kindle ' + k);
+        if (p) bits.push('paperback ' + p);
+        return '758 pages. ' + (bits.length ? bits.join(' · ') + '. ' : '') +
+               'The web edition stays free.';
+      })() + '</span></div>' +
       '<a class="bk-buy" href="' + PAPERBACK + '" rel="noopener noreferrer">Buy on Amazon</a>' +
       '<a class="bk-alt" href="' + KINDLE + '" rel="noopener noreferrer">Kindle</a>' +
       '<a class="bk-alt" href="' + SUPPORT + '" rel="noopener noreferrer">Support</a>' +

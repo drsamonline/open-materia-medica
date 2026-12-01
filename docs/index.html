@@ -448,7 +448,7 @@ html.js .reveal.in{opacity:1;transform:none}
       <div class="bookband-btns">
         <a class="btn btn-primary" href="https://www.amazon.com/Open-Materia-Medica-classical-language-ebook/dp/B0HQP2K44S/" rel="noopener noreferrer">Buy on Amazon</a>
         <a class="btn btn-ghost" href="https://www.amazon.com/dp/B0HRJTCD79" rel="noopener noreferrer">Paperback edition</a>
-        <span class="small" style="color:var(--ink-soft)">Kindle <span class="price">$3.18</span></span>
+        <span class="small" style="color:var(--ink-soft)">Kindle <span class="price" data-price="kindle">$3.18</span></span>
       </div>
     </div>
   </div>
@@ -769,6 +769,27 @@ html.js .reveal.in{opacity:1;transform:none}
     sync();
   });
   sync();
+})();
+</script>
+
+<script>
+/* Prices — one place to edit. Blank means "do not show that currency".
+   Kindle USD is the published US price. The rupee figure is set separately by
+   Amazon.in, so paste it when you have it and it appears automatically.
+   The paperback is US-only at present (amazon.in returns 404 for it). */
+(function () {
+  var P = { kindle: { usd: '3.18', inr: '' }, paper: { usd: '', inr: '' } };
+  function money(o) {
+    var a = [];
+    if (o.usd) a.push('$' + o.usd);
+    if (o.inr) a.push('\u20b9' + o.inr);
+    return a.join(' \u00b7 ');
+  }
+  document.querySelectorAll('[data-price]').forEach(function (el) {
+    var v = money(P[el.getAttribute('data-price')] || {});
+    el.textContent = v;
+    if (!v) { var w = el.closest('.price-wrap') || el.parentElement; if (w) w.style.display = 'none'; }
+  });
 })();
 </script>
 </body>
