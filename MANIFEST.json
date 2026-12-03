@@ -87,11 +87,17 @@
       "at": "2026-11-22T00:33:23Z"
     },
     "VERSION": {
-      "sha": "9084fa2f716a7117829f3f32a5f4cef400e02903",
+      "sha": "6085e946503a10fb4d58a5c7d9a6e572c21ddd2e",
       "producer": "app-builder/.github/workflows/build.yml version job",
       "class": "generated",
-      "at": "2026-11-22T07:00:33Z"
+      "at": "2026-12-03T03:54:50Z"
+    },
+    "CHANGELOG.md": {
+      "sha": "a81a37b2cbd2a84342f06f54e23fd3fc3480e1aa",
+      "producer": "app-builder/.github/workflows/build.yml version job",
+      "class": "generated",
+      "at": "2026-12-03T03:54:50Z"
     }
   },
-  "updated": "2026-11-22T07:00:33Z"
+  "updated": "2026-12-03T03:54:50Z"
 }
