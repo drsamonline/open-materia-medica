@@ -1,4 +1,9 @@
 
+<!-- visual:start -->
+<p align="center">
+  <img src="assets/readme/card.svg" alt="open-materia-medica — The classical homeopathic materia medica in plain language — 344 remedy portraits, with a free web edition and an offline Android companion." width="100%">
+</p>
+<!-- visual:end -->
 
 <!-- shot:start -->
 
@@ -63,7 +68,6 @@ substance it is made from.</p>
   <img src="https://img.shields.io/badge/remedies-344-b8862b" alt="344 remedies">
   <img src="https://img.shields.io/badge/dependencies-none-6e1f2a" alt="No dependencies">
 </p>
-
 
 <p>
   <a href="https://drsamonline.github.io/open-materia-medica/play/"><strong>Read it online &nbsp;→</strong></a>
