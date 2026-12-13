@@ -1,7 +1,7 @@
 
 <!-- visual:start -->
 <p align="center">
-  <img src="assets/readme/card.svg" alt="open-materia-medica — The classical homeopathic materia medica in plain language — 344 remedy portraits, with a free web edition and an offline Android companion." width="100%">
+  <img src="assets/readme/card.svg" alt="open-materia-medica: The classical homeopathic materia medica in plain language - 344 remedy portraits, with a free web edition and an offline Android companion." width="100%">
 </p>
 <!-- visual:end -->
 
