@@ -13,6 +13,9 @@
   var framed = false;
   try { framed = window.self !== window.top; } catch (e) { framed = true; }
 
+  /* inside the compare page's iframes, the chrome would be drawn twice */
+  if (framed) document.documentElement.classList.add('is-framed');
+
   try{console.info("Open Materia Medica · © 2026 Dr. Sohil Momin, BHMS · all rights reserved · OMM-"+("4862E16746"));}catch(e){}
 
   /* keep the browser UI colour in step with the live theme + mood */
@@ -148,4 +151,175 @@
       ).catch(function () {});
     });
   }
+})();
+
+/* ==========================================================================
+   Book banner — a slim bar pinned to the bottom of every page in the reader.
+   Injected from this one file, so all 366 pages get it without being touched.
+   Colours come from the page's own CSS variables, so it follows light/dark.
+   ========================================================================== */
+(function () {
+  'use strict';
+  if (window.__ommBookbar) return;
+  window.__ommBookbar = true;
+
+  /* ---- edit these to change what the bar says ----
+     Prices show in whichever currencies are filled in. Leave one blank and it
+     is simply not shown — no placeholder, no guess. Kindle USD is the published
+     US price; the rupee figure is set per-store by Amazon.in, so paste it here
+     once you have it. Paperback is currently US-only (amazon.in returns 404). */
+  var KINDLE    = 'https://www.amazon.com/Open-Materia-Medica-classical-language-ebook/dp/B0HQP2K44S/';
+  var PAPERBACK = 'https://www.amazon.com/dp/B0HRJTCD79';
+  var KINDLE_USD    = '3.18';
+  var KINDLE_INR    = '';        // e.g. '299'  ->  shows as  $3.18 · ₹299
+  var PAPERBACK_USD = '';
+  var PAPERBACK_INR = '';
+  var SUPPORT   = 'https://drsamonline.github.io/open-materia-medica/#support';
+
+  /* "$3.18", "₹299" or "$3.18 · ₹299" — empty string when neither is known */
+  function money(usd, inr) {
+    var parts = [];
+    if (usd) parts.push('$' + usd);
+    if (inr) parts.push('₹' + inr);
+    return parts.join(' · ');
+  }
+
+  var KEY = 'omm-bookbar-dismissed';
+  try { if (localStorage.getItem(KEY) === '1') return; } catch (e) {}
+
+  function go() {
+    if (document.getElementById('omm-bookbar')) return;
+
+    var css = document.createElement('style');
+    css.textContent = [
+      '#omm-bookbar{position:fixed;left:0;right:0;bottom:0;z-index:9990;',
+      'display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;',
+      'padding:10px 14px;background:var(--card);color:var(--ink);',
+      'border-top:1px solid var(--line-2);font-size:.85rem;line-height:1.3;',
+      'box-shadow:0 -8px 24px -16px rgba(0,0,0,.45)}',
+      '#omm-bookbar .bk-t{flex:1 1 190px;min-width:0}',
+      '#omm-bookbar .bk-t b{display:block;font-size:.9rem}',
+      '#omm-bookbar .bk-t span{color:var(--ink-soft);font-size:.76rem}',
+      '#omm-bookbar a.bk-buy{display:inline-flex;align-items:center;padding:9px 16px;',
+      'border-radius:999px;background:#0f7a66;color:#fff;font-weight:600;',
+      'text-decoration:none;white-space:nowrap;font-size:.82rem}',
+      '#omm-bookbar a.bk-buy:hover{background:#12876f}',
+      '#omm-bookbar a.bk-alt{padding:9px 13px;border-radius:999px;',
+      'border:1px solid var(--line-2);color:var(--ink);text-decoration:none;',
+      'white-space:nowrap;font-size:.82rem}',
+      '#omm-bookbar a.bk-alt:hover{background:var(--paper-2)}',
+      '#omm-bookbar .bk-x{background:none;border:0;color:var(--ink-soft);',
+      'font-size:1.15rem;line-height:1;cursor:pointer;padding:4px 7px;border-radius:8px}',
+      '#omm-bookbar .bk-x:hover{color:var(--ink);background:var(--paper-2)}',
+      '@media(max-width:620px){#omm-bookbar{padding:9px 11px;gap:8px}',
+      '#omm-bookbar .bk-t{flex-basis:100%}}'
+    ].join('');
+    document.head.appendChild(css);
+
+    var bar = document.createElement('div');
+    bar.id = 'omm-bookbar';
+    bar.setAttribute('role', 'complementary');
+    bar.setAttribute('aria-label', 'Buy the book');
+    bar.innerHTML =
+      '<div class="bk-t"><b>Open Materia Medica is now a book</b>' +
+      '<span>' + (function () {
+        var k = money(KINDLE_USD, KINDLE_INR), p = money(PAPERBACK_USD, PAPERBACK_INR);
+        var bits = [];
+        if (k) bits.push('Kindle ' + k);
+        if (p) bits.push('paperback ' + p);
+        return '758 pages. ' + (bits.length ? bits.join(' · ') + '. ' : '') +
+               'The web edition stays free.';
+      })() + '</span></div>' +
+      '<a class="bk-buy" href="' + PAPERBACK + '" rel="noopener noreferrer">Buy on Amazon</a>' +
+      '<a class="bk-alt" href="' + KINDLE + '" rel="noopener noreferrer">Kindle</a>' +
+      '<a class="bk-alt" href="' + SUPPORT + '" rel="noopener noreferrer">Support</a>' +
+      '<button class="bk-x" type="button" aria-label="Dismiss">&times;</button>';
+
+    document.body.appendChild(bar);
+
+    function pad() { document.body.style.paddingBottom = bar.offsetHeight + 'px'; }
+    pad();
+    window.addEventListener('resize', pad);
+
+    bar.querySelector('.bk-x').addEventListener('click', function () {
+      bar.remove();
+      document.body.style.paddingBottom = '';
+      try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go);
+  else go();
+})();
+
+/* ==========================================================================
+   Contents rail for wide screens.
+   Built from the page's own <h2>s, so all 344 remedy pages get it without a
+   single edit to their markup. Hidden below 1100px, where the CSS turns it off.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  function build() {
+    var main = document.querySelector('main#main');
+    var wrap = document.querySelector('.wrap');
+    if (!main || !wrap || wrap.querySelector('.omm-toc')) return;
+
+    var heads = [].slice.call(main.querySelectorAll('h2'));
+    if (heads.length < 3) return;                 // not worth a rail
+
+    var nav = document.createElement('nav');
+    nav.className = 'omm-toc';
+    nav.setAttribute('aria-label', 'On this page');
+
+    var items = [];
+    heads.forEach(function (h, i) {
+      if (!h.id) h.id = 'sec-' + (i + 1);
+      // drop the little level chips that sit inside the heading
+      var clone = h.cloneNode(true);
+      [].slice.call(clone.querySelectorAll('.lvl, .small')).forEach(function (n) { n.remove(); });
+      var text = clone.textContent.replace(/\s+/g, ' ').trim();
+      if (!text) return;
+      var a = document.createElement('a');
+      a.href = '#' + h.id;
+      a.textContent = text;
+      var li = document.createElement('li');
+      li.appendChild(a);
+      items.push({ link: a, head: h });
+      nav.appendChild(li);
+    });
+    if (items.length < 3) return;
+
+    var title = document.createElement('div');
+    title.className = 'omm-toc-h';
+    title.textContent = 'On this page';
+    nav.insertBefore(title, nav.firstChild);
+
+    var top = document.createElement('a');
+    top.className = 'omm-toc-top';
+    top.href = '#top';
+    top.textContent = 'Back to top ↑';
+    nav.appendChild(top);
+
+    wrap.appendChild(nav);
+
+    // highlight whichever section is currently in view
+    if ('IntersectionObserver' in window) {
+      var current = null;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var hit = items.filter(function (it) { return it.head === e.target; })[0];
+          if (!hit) return;
+          if (current) current.classList.remove('is-current');
+          hit.link.classList.add('is-current');
+          current = hit.link;
+        });
+      }, { rootMargin: '-90px 0px -70% 0px', threshold: 0 });
+      items.forEach(function (it) { io.observe(it.head); });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
+  else build();
 })();
