@@ -86,8 +86,8 @@ def main():
             f.write(original_index)
 
         # 2. a portrait lands with no search-index entry
-        src = os.path.join(root, "remedies", "abies-canadensis.html")
-        new = os.path.join(root, "remedies", "zzz-test-remedy.html")
+        src = os.path.join(root, "docs", "play", "remedies", "abies-canadensis.html")
+        new = os.path.join(root, "docs", "play", "remedies", "zzz-test-remedy.html")
         shutil.copyfile(src, new)
         expect_red("portrait missing from the search index", root, "remedies/zzz-test-remedy.html is missing from assets/search-index.js")
         os.remove(new)
@@ -107,16 +107,6 @@ def main():
         expect_red("served search index drifts", root, "docs/play/assets/search-index.js differs from assets/search-index.js")
         with open(served_si, "w", encoding="utf-8") as f:
             f.write(original_si)
-
-        # 5. a served portrait drifts from the source
-        served_page = os.path.join(root, "docs", "play", "remedies", "abies-canadensis.html")
-        with open(served_page, encoding="utf-8") as f:
-            original_page = f.read()
-        with open(served_page, "a", encoding="utf-8") as f:
-            f.write("\n<!-- drift -->\n")
-        expect_red("served portrait drifts", root, "docs/play/remedies/abies-canadensis.html differs from remedies/abies-canadensis.html")
-        with open(served_page, "w", encoding="utf-8") as f:
-            f.write(original_page)
 
         # 6. a served script drifts from its source copy
         served_core = os.path.join(root, "docs", "play", "assets", "search-core.js")

@@ -43,7 +43,10 @@ def read(path):
 
 
 def main():
-    remedies_dir = os.path.join(ROOT, "remedies")
+    # The portraits live in the served edition; the root remedies/ copy was deleted on
+    # 2026-12-29 because it was a stale duplicate whose navigation pointed at a site root
+    # that never existed here.
+    remedies_dir = os.path.join(ROOT, "docs", "play", "remedies")
     if not os.path.isdir(remedies_dir):
         print("FAIL: remedies/ directory not found at", remedies_dir)
         return 1
@@ -93,23 +96,6 @@ def main():
             problems.append("remedies/%s.html is missing from assets/search-index.js" % s)
     else:
         problems.append("assets/search-index.js not found")
-
-    # 4. the served web edition mirrors the source portraits
-    served_dir = os.path.join(ROOT, "docs", "play", "remedies")
-    if os.path.isdir(served_dir):
-        served = sorted(f for f in os.listdir(served_dir) if f.endswith(".html"))
-        served_slugs = {f[:-5] for f in served}
-        if served_slugs != slugs:
-            for s in sorted(slugs - served_slugs):
-                problems.append("docs/play/remedies is missing %s.html" % s)
-            for s in sorted(served_slugs - slugs):
-                problems.append("docs/play/remedies has %s.html which has no source portrait" % s)
-        else:
-            for f in files:
-                if read(os.path.join(remedies_dir, f)) != read(os.path.join(served_dir, f)):
-                    problems.append("docs/play/remedies/%s differs from remedies/%s" % (f, f))
-    else:
-        problems.append("docs/play/remedies directory not found")
 
     # 5. the advertised count in the README is the real count
     readme_path = os.path.join(ROOT, "README.md")
