@@ -1,103 +1,115 @@
 {
-  "schema": 1,
-  "locked": false,
   "files": {
-    "README.md": {
-      "sha": "5e2dd9d879dfb514288d64df4e8f182e96c91fdd",
-      "producer": "audit-2026-11-10",
-      "class": "agent",
-      "at": "2026-11-10T13:43:23Z"
-    },
-    "docs/index.html": {
-      "sha": "0d24e7232aa9b458734748039308ba84b4721f44",
-      "producer": "audit-2026-11-10",
-      "class": "agent",
-      "at": "2026-11-10T13:43:23Z"
-    },
-    "docs/play/index.html": {
-      "sha": "9adfa38a0646af0f57a481c63ddbb7e7b373ae89",
-      "producer": "bootstrap@2026-11-04",
-      "class": "generated",
-      "at": "2026-11-04T20:07:16Z"
-    },
     ".github/workflows/build-apps.yml": {
-      "sha": "2688920d8417feaaabcf2879f74d2d8e53233294",
-      "producer": "audit-2026-11-10",
+      "at": "2026-12-20T18:40:27Z",
       "class": "canonical",
-      "at": "2026-11-10T15:12:51Z"
-    },
-    "assets/search-core.js": {
-      "sha": "ac5bf712ee6335ee53bab655c599408f4574ecfb",
-      "producer": "forge-advance-2026-11-22",
-      "class": "agent",
-      "at": "2026-11-22T00:33:26Z"
-    },
-    "docs/play/assets/search-core.js": {
-      "sha": "ac5bf712ee6335ee53bab655c599408f4574ecfb",
-      "producer": "forge-advance-2026-11-22",
-      "class": "agent",
-      "at": "2026-11-22T00:33:26Z"
-    },
-    "tools/test-search.js": {
-      "sha": "f167de4c7dad54e5d72391b1c4092e0263423422",
-      "producer": "forge-advance-2026-11-22",
-      "class": "agent",
-      "at": "2026-11-22T00:33:26Z"
-    },
-    "docs/play/search.html": {
-      "sha": "efcaae60a0f33284c2f5f5c66f257ad510d4305a",
-      "producer": "forge-advance-2026-11-22",
-      "class": "agent",
-      "at": "2026-11-22T00:33:26Z"
-    },
-    "docs/play/sw.js": {
-      "sha": "0c4185b7b6274a0c96073dced738c751731058f5",
-      "producer": "forge-advance-2026-11-22",
-      "class": "agent",
-      "at": "2026-11-22T00:33:26Z"
-    },
-    "sw.js": {
-      "sha": "0c4185b7b6274a0c96073dced738c751731058f5",
-      "producer": "forge-advance-2026-11-22",
-      "class": "agent",
-      "at": "2026-11-22T00:33:26Z"
-    },
-    "tools/check_content.py": {
-      "sha": "844a4ecd84d163517f3af15cd36942d8f54cbac0",
-      "producer": "forge-advance-2026-11-20",
-      "class": "agent",
-      "at": "2026-11-19T18:37:16Z"
-    },
-    "tools/test_check_content.py": {
-      "sha": "5a22d4b4a64ced6c36a46fe31e4bb8c1fa554caf",
-      "producer": "forge-advance-2026-11-20",
-      "class": "agent",
-      "at": "2026-11-19T18:37:16Z"
+      "producer": "audit-2026-11-10",
+      "sha": "df28016fa1dcac1c6aa2daeb0d58e32b344b84c2"
     },
     ".github/workflows/content-check.yml": {
-      "sha": "b391c1559c7f20ef1d852a83e913ed42790dd71a",
+      "at": "2026-11-19T18:37:16Z",
+      "class": "agent",
       "producer": "forge-advance-2026-11-20",
-      "class": "agent",
-      "at": "2026-11-19T18:37:16Z"
-    },
-    "changes/2026-11-22-spelling-suggestion.md": {
-      "sha": "3f8cb1bf00555db86c3db19ca9f0b01bea959727",
-      "producer": "forge-advance-2026-11-22",
-      "class": "agent",
-      "at": "2026-11-22T00:33:23Z"
-    },
-    "VERSION": {
-      "sha": "6085e946503a10fb4d58a5c7d9a6e572c21ddd2e",
-      "producer": "app-builder/.github/workflows/build.yml version job",
-      "class": "generated",
-      "at": "2026-12-03T03:54:50Z"
+      "sha": "b391c1559c7f20ef1d852a83e913ed42790dd71a"
     },
     "CHANGELOG.md": {
-      "sha": "a81a37b2cbd2a84342f06f54e23fd3fc3480e1aa",
-      "producer": "app-builder/.github/workflows/build.yml version job",
+      "at": "2026-12-03T03:54:50Z",
       "class": "generated",
-      "at": "2026-12-03T03:54:50Z"
+      "producer": "app-builder/.github/workflows/build.yml version job",
+      "sha": "a81a37b2cbd2a84342f06f54e23fd3fc3480e1aa"
+    },
+    "README.md": {
+      "at": "2026-12-20T18:40:27Z",
+      "class": "agent",
+      "producer": "audit-2026-11-10",
+      "sha": "1f758f2d2c1bd523d5f75a03b117dcc933311e1e"
+    },
+    "VERSION": {
+      "at": "2026-12-03T03:54:50Z",
+      "class": "generated",
+      "producer": "app-builder/.github/workflows/build.yml version job",
+      "sha": "6085e946503a10fb4d58a5c7d9a6e572c21ddd2e"
+    },
+    "assets/search-core.js": {
+      "at": "2026-12-20T18:40:27Z",
+      "class": "agent",
+      "producer": "forge-advance-2026-11-22",
+      "sha": "d4d3dccb72334b9771869101e7711ff953afc630"
+    },
+    "changes/2026-11-22-spelling-suggestion.md": {
+      "at": "2026-11-22T00:33:23Z",
+      "class": "agent",
+      "producer": "forge-advance-2026-11-22",
+      "sha": "3f8cb1bf00555db86c3db19ca9f0b01bea959727"
+    },
+    "changes/2026-11-24-spelling-reach.md": {
+      "at": "2026-12-20T18:40:27Z",
+      "class": "agent",
+      "producer": "cycle@2026-12-21",
+      "sha": "88e70bc7d711c5c3430a197bd1dd85e239525065"
+    },
+    "docs/index.html": {
+      "at": "2026-12-20T18:40:27Z",
+      "class": "agent",
+      "producer": "audit-2026-11-10",
+      "sha": "5fe9b31c9b36f3eb901f9af3adce591dba00d474"
+    },
+    "docs/play/assets/search-core.js": {
+      "at": "2026-12-20T18:40:27Z",
+      "class": "agent",
+      "producer": "forge-advance-2026-11-22",
+      "sha": "d4d3dccb72334b9771869101e7711ff953afc630"
+    },
+    "docs/play/index.html": {
+      "at": "2026-12-20T18:40:27Z",
+      "class": "generated",
+      "producer": "bootstrap@2026-11-04",
+      "sha": "c14100b8254744408c0ceb88c1b816785a5ab24d"
+    },
+    "docs/play/search.html": {
+      "at": "2026-12-20T18:40:27Z",
+      "class": "agent",
+      "producer": "forge-advance-2026-11-22",
+      "sha": "abecbf90a3209cef96c4e64ce6963c791db3f7df"
+    },
+    "docs/play/sw.js": {
+      "at": "2026-12-20T18:40:27Z",
+      "class": "agent",
+      "producer": "forge-advance-2026-11-22",
+      "sha": "6149ecc2308599559116c132fb39f208707738da"
+    },
+    "sw.js": {
+      "at": "2026-12-20T18:40:27Z",
+      "class": "agent",
+      "producer": "forge-advance-2026-11-22",
+      "sha": "6149ecc2308599559116c132fb39f208707738da"
+    },
+    "tools/check_content.py": {
+      "at": "2026-11-19T18:37:16Z",
+      "class": "agent",
+      "producer": "forge-advance-2026-11-20",
+      "sha": "844a4ecd84d163517f3af15cd36942d8f54cbac0"
+    },
+    "tools/mutate_search.py": {
+      "at": "2026-12-20T18:40:27Z",
+      "class": "agent",
+      "producer": "cycle@2026-12-21",
+      "sha": "9822a5b01090ca88d89981e49cbbe15edb2ad34a"
+    },
+    "tools/test-search.js": {
+      "at": "2026-12-20T18:40:27Z",
+      "class": "agent",
+      "producer": "forge-advance-2026-11-22",
+      "sha": "df56b6aa67aed6fe36147f2f15b849d20725e1ac"
+    },
+    "tools/test_check_content.py": {
+      "at": "2026-11-19T18:37:16Z",
+      "class": "agent",
+      "producer": "forge-advance-2026-11-20",
+      "sha": "5a22d4b4a64ced6c36a46fe31e4bb8c1fa554caf"
     }
   },
+  "locked": false,
+  "schema": 1,
   "updated": "2026-12-03T03:54:50Z"
 }
